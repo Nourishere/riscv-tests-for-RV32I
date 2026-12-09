@@ -41,18 +41,7 @@ static char* counter_names[NUM_COUNTERS];
 
 void setStats(int enable)
 {
-  int i = 0;
-#define READ_CTR(name) do { \
-    while (i >= NUM_COUNTERS) ; \
-    uintptr_t csr = read_csr(name); \
-    if (!enable) { csr -= counters[i]; counter_names[i] = #name; } \
-    counters[i++] = csr; \
-  } while (0)
-
-  READ_CTR(mcycle);
-  READ_CTR(minstret);
-
-#undef READ_CTR
+	(void)enable;
 }
 
 void __attribute__((noreturn)) tohost_exit(uintptr_t code)

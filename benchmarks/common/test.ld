@@ -27,14 +27,13 @@ SECTIONS
 {
 
   /* text: test code section */
-  . = 0x80000000;
+  . = 0x00010000;
   .text.init : { *(.text.init) } : text
 
-  . = ALIGN(0x1000);
   .tohost : { *(.tohost) }
 
-  . = ALIGN(0x1000);
   .text : { *(.text) } : text
+  ASSERT(. <= 0x00014000, "code overflows instruction memory")
 
   /* data segment */
   .data : { *(.data) }
@@ -67,5 +66,8 @@ SECTIONS
 
   /* End of uninitalized data segement */
   _end = .;
+
+  /* leaves room for one 4 KiB stack (STKSHIFT = 12) */
+  ASSERT(_end + 64 + 0x1000 <= 0x00024000, "data + stack overflow data memory")
 }
 

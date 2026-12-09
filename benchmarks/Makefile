@@ -7,7 +7,7 @@
 XLEN ?= 64
 
 ifeq ($(XLEN),32)
-ABI ?= ilp32d
+ABI ?= ilp32
 endif
 ifeq ($(XLEN),64)
 ABI ?= lp64d
@@ -58,9 +58,9 @@ RISCV_GCC_OPTS ?= -U_FORTIFY_SOURCE -DPREALLOCATE=1 -mcmodel=medany -static -std
 RISCV_LINK ?= $(RISCV_GCC) -T $(src_dir)/common/test.ld $(incs)
 RISCV_LINK_OPTS ?= -static -nostdlib -nostartfiles -lm -lgcc -T $(src_dir)/common/test.ld
 RISCV_OBJDUMP ?= $(RISCV_PREFIX)objdump --disassemble-all --disassemble-zeroes --section=.text --section=.text.startup --section=.text.init --section=.data
-RISCV_MARCH ?= rv$(XLEN)gc
-RISCV_VMARCH ?= rv$(XLEN)gcv
-RISCV_SIM ?= spike --isa=rv$(XLEN)gcv
+RISCV_MARCH ?= rv$(XLEN)i
+RISCV_VMARCH ?= rv$(XLEN)i
+RISCV_SIM ?= spike --isa=rv$(XLEN)i
 
 incs  += -I$(src_dir)/../env -I$(src_dir)/common $(addprefix -I$(src_dir)/, $(bmarks))
 objs  :=
